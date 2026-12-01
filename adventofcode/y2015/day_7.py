@@ -9,11 +9,11 @@ DAY = int(re.search(r"day_(\d+)\.py", os.path.basename(__file__)).group(1))
 answers = {
     "test": {
         "1": 72,
-        "2": None
+        "2": 72
     },
     "actual": {
         "1": 956,
-        "2": None
+        "2": 40149 # 33706 < x
     }
 }
 
@@ -26,17 +26,9 @@ def testStar(file, star, answer):
     if correctAnswer == None:
         print(f"Star {star} = {answer} (unknown answer) ❔")
     else:
-        print(f"Star {star} {"🎄🎄🎄" if answer == correctAnswer else "❌"}")
-
-def code(file):
-    
-    print(f"===== {file} =====")
-
-    with open(os.path.join("input", file), "r", encoding="utf-8") as input_values:
-        raw_data = [line.strip().split(" -> ") for line in input_values.read().split("\n")]
+        print(f"Star {star} = {answer} (should be {correctAnswer}) {"🎄🎄🎄" if answer == correctAnswer else "❌"}")
         
-    # debug(raw_data)
-    
+def runWires(raw_data, overload = False):    
     wires = {}
     
     def valid(num):
@@ -83,12 +75,26 @@ def code(file):
                     
             raw_data.remove([instruction, wire])
         
-        # debug(dict(sorted(wires.items())))
-        # debug(len(raw_data))
-        # debug("=========")
+    return wires
+
+def code(file):
     
-    testStar(file, "1", dict(sorted(wires.items()))["a"])
-    testStar(file, "2", None)
+    print(f"===== {file} =====")
+
+    with open(os.path.join("input", file), "r", encoding="utf-8") as input_values:
+        raw_data = [line.strip().split(" -> ") for line in input_values.read().split("\n")]
+        
+    # debug(raw_data)
+    
+    wires1 = runWires(raw_data[:])
+    
+    data_part2 = [[str(wires1["a"]), wire] if wire == "b" else [instruction, wire]
+                    for instruction, wire in raw_data]
+    
+    wires2 = runWires(data_part2[:])
+    
+    testStar(file, "1", dict(sorted(wires1.items()))["a"])
+    testStar(file, "2", dict(sorted(wires2.items()))["a"])
  
 code(f"{DAY}_test.txt")
 code(f"{DAY}.txt")
