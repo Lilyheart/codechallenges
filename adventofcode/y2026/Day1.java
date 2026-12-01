@@ -59,6 +59,14 @@ public class Day1 {
         }
     }
 
+    /**\
+     * Multiplies together the keys of the {@code limit} entries that sort first by value. With {@link Comparator#reverseOrder()} those are the most common keys; with {@link Comparator#naturalOrder()}, the least common.
+     * 
+     * @param counts a {@code Map<Integer, Long>} where the integer is the key to multiply by and the Long is the value to sort from
+     * @param limit the number of items of the map to multiply by
+     * @param comp the comparator used to sort the map before slicing.
+     * @return the product of those keys
+     */
     static int getProduct(Map<Integer, Long> counts, int limit, Comparator<Long> comp) {
         return counts
                 .entrySet().stream()
@@ -80,7 +88,6 @@ public class Day1 {
 
         // VS Code runs from the repo root, and the package name is the year folder.
         Path input = Path.of("adventofcode", SELF.getPackageName(), "input", file);
-        // a list of each row and each row is a list of space separated strings
         List<String> rawData = Files.readAllLines(input);
         Map<Integer, Long> countedData = rawData.stream()
                 .map(String::strip)
