@@ -33,7 +33,8 @@ def setup_day():
     # Paths
     base_dir = os.path.dirname(os.path.abspath(__file__))
     template_file = os.path.join(base_dir, "day_0.py")
-    year_dir = os.path.join(base_dir, str(year))
+    year_folder = f"y{year}"
+    year_dir = os.path.join(base_dir, year_folder)
     day_file = os.path.join(year_dir, f"day_{day}.py")
     input_dir = os.path.join(year_dir, "input")
     test_file = os.path.join(input_dir, f"{day}_test.txt")
@@ -50,28 +51,28 @@ def setup_day():
         response = input(f"day_{day}.py already exists. Overwrite? (y/N): ").strip().lower()
         if response == 'y':
             shutil.copy2(template_file, day_file)
-            print(f"✓ Overwritten {year}/day_{day}.py")
+            print(f"✓ Overwritten {year_folder}/day_{day}.py")
         else:
-            print(f"  Skipped {year}/day_{day}.py (already exists)")
+            print(f"  Skipped {year_folder}/day_{day}.py (already exists)")
     else:
         # Copy template to day file
         shutil.copy2(template_file, day_file)
-        print(f"✓ Created {year}/day_{day}.py")
+        print(f"✓ Created {year_folder}/day_{day}.py")
     
     # Create input files if they don't exist
     if not os.path.exists(test_file):
         with open(test_file, 'w') as f:
             pass
-        print(f"✓ Created {year}/input/{day}_test.txt")
+        print(f"✓ Created {year_folder}/input/{day}_test.txt")
     else:
-        print(f"  {year}/input/{day}_test.txt already exists")
+        print(f"  {year_folder}/input/{day}_test.txt already exists")
     
     if not os.path.exists(actual_file):
         with open(actual_file, 'w') as f:
             pass
-        print(f"✓ Created {year}/input/{day}.txt")
+        print(f"✓ Created {year_folder}/input/{day}.txt")
     else:
-        print(f"  {year}/input/{day}.txt already exists")
+        print(f"  {year_folder}/input/{day}.txt already exists")
     
     print(f"\n✓ Setup complete for day {day}, year {year}!")
 
