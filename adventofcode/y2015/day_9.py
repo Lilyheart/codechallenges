@@ -48,13 +48,13 @@ class Graph:
         for v in toVisit:
             self.all_dists_from_rec(v, [city for city in toVisit if city != v], results, accum + self.graph[source][v])
             
-    def all_dists_from(self, source: str, toVisit: list):
+    def all_dists_from(self, source: str):
         results = []
-        self.all_dists_from_rec(source, toVisit, results)
+        self.all_dists_from_rec(source, [city for city in self.get_nodes() if city !=source], results)
         return results
         
     def get_nodes(self):
-        return list(OrderedDict(sorted(self.graph.items(), key=lambda item: item[0])).keys())
+        return sorted(self.graph)
         
     def __str__(self):
         return str(self.graph)
@@ -73,10 +73,14 @@ def code(file):
         
     shortest = float("inf")
     longest = -float("inf")
-    for g in G.get_nodes():
-        distances = G.all_dists_from(g, [city for city in G.get_nodes() if city != g])        
+    
+    cities = G.get_nodes()
+    for c in cities:
+        distances = G.all_dists_from(c)        
         shortest = min(shortest, min(distances))      
         longest = max(longest, max(distances))
+        
+    # debug(G.get_nodes())
     
     testStar(file, "1", shortest)
     testStar(file, "2", longest)
