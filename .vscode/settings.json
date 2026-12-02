@@ -1,5 +1,7 @@
 {
 	"conventionalCommits.scopes": [
-		"adventofcode"
+		"adventofcode",
+		"leetCode",
+		"projecteuler"
 	]
 }

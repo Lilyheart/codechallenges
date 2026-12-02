@@ -1,7 +1,9 @@
 {
+  "//install": "npm install",
+  "//run tests": "npm test",
   "name": "codechallenges",
   "version": "1.0.0",
-  "description": "Code Challenge Solutions by Lily Romano",
+  "description": "Jest test runner for every file whose name ends in .test.js",
   "main": "index.js",
   "scripts": {
     "test": "jest"
