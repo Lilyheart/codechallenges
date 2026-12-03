@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.stream.*;
@@ -28,7 +29,7 @@ public class Day2 {
     static final Object[] TEST = { 16, 32 };
 
     /** Expected answers for the real input as { star 1, star 2 }; {@code null} means not known yet. */
-    static final Object[] ACTUAL = { 3840, null };
+    static final Object[] ACTUAL = { 3840, 6493 };
 
     /** Never instantiated; every member is static. */
     private Day2() {
@@ -40,7 +41,7 @@ public class Day2 {
      * @param o the value to print
      */
     static void debug(Object o) {
-        // System.out.println(o);
+        System.out.println(o);
     }
 
     /**
@@ -64,7 +65,7 @@ public class Day2 {
     final static String WPSERIES = "roygbv";
 
     static int distance(String start, String goal) {
-        int diff = WPSERIES.indexOf(start) - WPSERIES.indexOf(goal);
+        int diff = WPSERIES.indexOf(goal) - WPSERIES.indexOf(start);
         return Math.floorMod(diff - 1, 6) + 1;
     }
 
@@ -82,61 +83,28 @@ public class Day2 {
         Path input = Path.of("adventofcode", SELF.getPackageName(), "input", file);
         // splitRawData is a list of each row and each row is a list of space separated strings
         List<String> rawData = Files.readAllLines(input);
-        String[] instructions = rawData.stream()
+        List<String> instructions = List.of(rawData.stream()
                 .map(String::strip)
                 .collect(Collectors.joining())
-                .split("");
+                .split(""));
                 
-        // debug(splitRawData);
+        // debug(instructions);
 
-        final String WPSERIES = "roygbv";
-        record Pair(String start, String end) {};
-        Map<Pair, Integer> distances = new HashMap<>();
-
-        for (String strStart : WPSERIES.split("")) {
-            for (String strGoal : WPSERIES.split("")) {
-                int indxAt = WPSERIES.indexOf(strStart);
-                int indxGoal = WPSERIES.indexOf(strGoal);
-
-                int dist = 0;
-                if (indxAt < indxGoal) {
-                    dist = indxGoal - indxAt;
-                } else {
-                    dist = 6 + indxGoal - indxAt;
-                }
-
-                distances.put(new Pair(strStart, strGoal), dist);
-            }
-        }
-
-        int counter1 = 0;
-        for (int i = 0; i < instructions.length; i++) {
-
-            String strGoal = instructions[i];
-            String strAt = WPSERIES.split("")[counter1 % WPSERIES.length()];
-
-            counter1 += distances.get(new Pair(strAt, strGoal));
-        }
-
-        List<String> remInstructions = new ArrayList<>(Arrays.asList(instructions));
+        int counter1 = IntStream.range(0, instructions.size())
+                .map(i -> distance(i == 0 ? "r" : instructions.get(i - 1), instructions.get(i)))
+                .sum();
 
         int counter2 = 0;
+        List<String> remInstructions = new ArrayList<>(instructions);
+
         while(remInstructions.size() > 0) {
-            debug(remInstructions);
+            // debug(remInstructions);
             String strAt = WPSERIES.split("")[counter2 % WPSERIES.length()];
-            
-            int maxDist = 0;
-            String maxNode = "";
+            String maxNode = remInstructions.stream()
+                    .max(Comparator.comparingInt(potenGoal -> distance(strAt, potenGoal)))
+                    .orElseThrow();
 
-            for (String potenGoal : remInstructions) {
-                int dist = distances.get(new Pair(strAt, potenGoal));
-                if (dist > maxDist) {
-                    maxDist = dist;
-                    maxNode = potenGoal;
-                }
-            }
-
-            counter2 += maxDist;
+            counter2 += distance(strAt, maxNode);
             remInstructions.remove(maxNode);
         }
 
