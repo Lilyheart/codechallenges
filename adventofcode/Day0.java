@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 // import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Arrays;
 // import java.util.Map;
 // import java.util.stream.*;
@@ -22,11 +23,11 @@ public class Day0 {
     /** The day number, taken from the digits in the class name. */
     static final int DAY = Integer.parseInt(SELF.getSimpleName().replaceAll("\\D", ""));
 
-    /** Expected answers for the example input as { star 1, star 2 }; {@code null} means not known yet. */
-    static final Object[] TEST = { null, null };
-
-    /** Expected answers for the real input as { star 1, star 2 }; {@code null} means not known yet. */
-    static final Object[] ACTUAL = { null, null };
+    /** Expected answers as { star 1, star 2 }; {@code null} means not known yet. {@code N_test.txt} uses "test", {@code N_test_1.txt} uses "test_1", and {@code N.txt} uses "actual". */
+    static final Map<String, Object[]> ANSWERS = Map.of(
+        "test", new Object[] { null, null },
+        "actual", new Object[] { null, null }
+    );
 
     /** Never instantiated; every member is static. */
     private Day0() {
@@ -44,12 +45,13 @@ public class Day0 {
     /**
      * Prints a star's answer beside its expected answer: 🎄🎄🎄 when they match, ❌ when they don't, ❔ when the expected answer is {@code null}.
      *
-     * @param file the input file name; one containing "test" is checked against {@link #TEST}, any other against {@link #ACTUAL}
+     * @param file the input file name, which picks the entry in {@link #ANSWERS}
      * @param star 1 or 2
      * @param answer the computed answer
      */
     static void testStar(String file, int star, Object answer) {
-        Object correctAnswer = (file.contains("test") ? TEST : ACTUAL)[star - 1];
+        String key = file.contains("test") ? file.substring(file.indexOf("test"), file.indexOf(".")) : "actual";
+        Object correctAnswer = ANSWERS.get(key)[star - 1];
         if (correctAnswer == null) {
             System.out.printf("Star %d = %s (unknown answer) ❔%n", star, answer);
         } else {
