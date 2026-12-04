@@ -3,5 +3,6 @@
 		"adventofcode",
 		"leetCode",
 		"projecteuler"
-	]
+	],
+	"java.debug.settings.onBuildFailureProceed": true
 }
